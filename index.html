@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fruto & Aroma - Cafetería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brown-900: #2b1a12; /* muy oscuro */
+      --brown-800: #3a2418;
+      --brown-700: #4a2f20;
+      --cream: #f6efe9;
+      --accent: #b87b4f;
+      --glass: rgba(255,255,255,0.06);
+      font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--brown-900),var(--brown-800));color:var(--cream);min-height:100vh;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;background:linear-gradient(90deg,rgba(0,0,0,0.25),transparent);backdrop-filter: blur(6px);position:sticky;top:0;z-index:10}
+    .brand{display:flex;gap:14px;align-items:center}
+    .brand .logo{width:56px;height:56px;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.5);}
+    .brand h1{font-size:20px;margin:0;letter-spacing:0.6px}
+    nav a{color:var(--cream);text-decoration:none;margin-left:18px;font-weight:600;opacity:0.95}
+    nav a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:36px auto;padding:0 20px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center}
+    .card{background:var(--glass);padding:28px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.45)}
+    .hero h2{margin:0 0 10px;font-size:34px}
+    .hero p{margin:0 0 18px;color:rgba(246,239,233,0.9)}
+    .btn{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--accent);color:var(--brown-900);font-weight:700;text-decoration:none}
+    .hero img{width:100%;height:auto;border-radius:12px;display:block;object-fit:cover}
+
+    /* Secciones internas como "páginas" */
+    main section{margin-top:26px}
+    .columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:14px}
+    .producto{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:12px;border-radius:12px}
+    .producto img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .producto h3{margin:8px 0 4px}
+    .producto p{margin:0 0 8px;font-size:14px;color:rgba(246,239,233,0.9)}
+    .precio{font-weight:700}
+
+    /* Recomendaciones */
+    .recommend{display:flex;flex-direction:column;gap:12px}
+    .rec-card{background:rgba(255,255,255,0.03);padding:14px;border-radius:12px}
+    .star{color:var(--accent);margin-right:6px}
+
+    footer{margin:40px 0 80px;color:rgba(246,239,233,0.7);text-align:center}
+
+    /* Responsive */
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.brand h1{font-size:18px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=60" alt="logo" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div>
+        <h1>Fruto &amp; Aroma</h1>
+        <small style="opacity:0.85">Cafetería · Sabores artesanales</small>
+      </div>
+    </div>
+    <nav>
+      <a href="#inicio" onclick="showPage('inicio')">Inicio</a>
+      <a href="#productos" onclick="showPage('productos')">Productos</a>
+      <a href="#recomendaciones" onclick="showPage('recomendaciones')">Recomendaciones</a>
+          <a href="#contacto" onclick="showPage('contacto')">Contáctanos</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <main>
+      <!-- INICIO -->
+      <section id="inicio" class="page card">
+        <div class="hero">
+          <div>
+            <h2>Bienvenido a Fruto &amp; Aroma</h2>
+            <p>Un rincón para disfrutar cafés especiales, pastelería fresca y bebidas con cariño artesanal. Ven a probar nuestro blend exclusivo y siente el aroma.</p>
+            <a class="btn" href="#productos" onclick="showPage('productos')">Ver menú</a>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=60" alt="cafeteria interior">
+            <p style="margin-top:10px;color:rgba(246,239,233,0.85);font-size:14px">Horario: Lun–Dom 08:00–20:00 · Dirección: Calle Principal 123</p>
+          </div>
+        </div>
+
+        <div style="margin-top:20px" class="card">
+          <h3>Nuestros servicios</h3>
+          <ul>
+            <li>Venta de café de origen (tostado propio)</li>
+            <li>Pastelería y bocaditos hechos en la casa</li>
+            <li>Espacio para trabajo y encuentros</li>
+            <li>Pedidos y catering para eventos</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PRODUCTOS -->
+      <section id="productos" class="page card" style="display:none">
+        <h2>Productos</h2>
+        <p style="margin-top:6px;color:rgba(246,239,233,0.9)">Selecciona entre nuestros favoritos — cafés, bebidas especiales y postres caseros.</p>
+
+        <div class="columns">
+          <article class="producto">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=60" alt="Café de especialidad">
+            <h3>Café de origen</h3>
+            <p>Blend del mes: notas de chocolate y caramelo.</p>
+            <div class="precio">Bs. 10.00</div>
+          </article>
+
+          <article class="producto">
+            <img src="https://molinavanilla.com/uploads/blog/VainillaMolinaCAFEFRIO-PORTADA.jpg" alt="Latte">
+            <h3>Latte artesanal</h3>
+            <p>Espuma sedosa y arte latte al gusto.</p>
+            <div class="precio">Bs. 12.00</div>
+          </article>
+
+          <article class="producto">
+            <img src="https://images.aws.nestle.recipes/resized/2024_10_23T08_38_28_badun_images.badun.es_ac5fa47c04dd_brownie_de_chocolate_negro_1290_742.jpg" alt="Brownie">
+            <h3>Brownie casero</h3>
+            <p>Brownie de chocolate con nueces.</p>
+            <div class="precio">Bs. 8.00</div>
+          </article>
+
+          <article class="producto">
+            <img src="https://content.clara.es/medio/2023/07/30/infusion-frutos-rojos_832b30a1_230730210829_800x554.jpg" alt="Té frutal">
+            <h3>Té frutal</h3>
+            <p>Infusiones frías y calientes con frutas de estación.</p>
+            <div class="precio">Bs. 9.00</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- RECOMENDACIONES -->
+      <section id="recomendaciones" class="page card" style="display:none">
+        <h2>Recomendaciones</h2>
+        <p style="margin-top:6px;color:rgba(246,239,233,0.9)">Lo que nuestros visitantes recomiendan con cariño.</p>
+
+        <div class="recommend">
+          <div class="rec-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>María P.</strong><span><span class="star">★ ★ ★ ★ ★</span></span>
+            </div>
+            <p>El café tiene un aroma increíble y el brownie es irresistible. Perfecto para trabajar o para una charla con amigas.</p>
+          </div>
+
+          <div class="rec-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>Carlos R.</strong><span><span class="star">★ ★ ★ ★ ☆</span></span>
+            </div>
+            <p>Servicio atento y ambiente cálido. Recomiendo el latte con leche de almendra.</p>
+          </div>
+
+          <div class="rec-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>Ana G.</strong><span><span class="star">★ ★ ★ ★ ★</span></span>
+            </div>
+            <p>Un rincón acogedor con excelente música y café de calidad. Volveré seguro.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <h4>¿Quieres dejar una recomendación?</h4>
+          <form onsubmit="submitRec(event)" class="card">
+            <input id="name" type="text" placeholder="Tu nombre" required style="padding:10px;border-radius:8px;border:0;width:100%;margin-bottom:8px">
+            <textarea id="text" placeholder="Tu recomendación" required style="padding:10px;border-radius:8px;border:0;width:100%;min-height:90px"></textarea>
+            <div style="margin-top:8px;text-align:right"><button class="btn" type="submit">Enviar</button></div>
+          </form>
+        </div>
+      </section>
+
+          
+      <!-- CONTACTO -->
+      <section id="contacto" class="page card" style="display:none">
+        <h2>Contáctanos</h2>
+        <p style="color:rgba(246,239,233,0.9)">Envíanos un mensaje y te responderemos lo antes posible.</p>
+
+        <form onsubmit="alert('¡Mensaje enviado!'); this.reset(); return false;" class="card" style="margin-top:16px">
+          <input type="text" placeholder="Tu nombre" required style="padding:10px;border-radius:8px;border:0;width:100%;margin-bottom:10px">
+          <input type="email" placeholder="Tu correo" required style="padding:10px;border-radius:8px;border:0;width:100%;margin-bottom:10px">
+          <textarea placeholder="Tu mensaje" required style="padding:10px;border-radius:8px;border:0;width:100%;min-height:100px"></textarea>
+          <div style="margin-top:10px;text-align:right"><button class="btn" type="submit">Enviar</button></div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <small>© Fruto &amp; Aroma · 2025 · Plan-3000 — Síguenos en redes</small>
+  </footer>
+
+  <script>
+    function showPage(id){
+      document.querySelectorAll('.page').forEach(el=>el.style.display='none');
+      const page = document.getElementById(id);
+      if(page) page.style.display='block';
+      // smooth scroll to top of container
+      window.scrollTo({top:0,behavior:'smooth'});
+      history.replaceState(null,'', '#'+id);
+    }
+
+    // On load, show the page from hash or inicio
+    (function(){
+      // On load, show the page from hash or inicio
+      const hash = location.hash.replace('#','') || 'inicio';
+      showPage(hash);
+    })();
+
+    function submitRec(ev){
+      ev.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const text = document.getElementById('text').value.trim();
+      if(!name||!text) return alert('Por favor completa ambos campos');
+      const container = document.querySelector('.recommend');
+      const card = document.createElement('div');
+      card.className='rec-card';
+      card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong>${escapeHtml(name)}</strong><span><span class="star">★ ★ ★ ★ ★</span></span></div><p>${escapeHtml(text)}</p>`;
+      container.prepend(card);
+      ev.target.reset();
+      alert('¡Gracias por tu recomendación!');
+    }
+    function escapeHtml(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');}
+  </script>
+</body>
+</html>
